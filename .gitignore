@@ -8,5 +8,7 @@
 /mineru-open-api-cli-darwin-arm64
 /mineru-open-api-cli-linux-amd64
 /mineru-open-api-cli-linux-arm64
+/mineru-open-api
 /dist/
 .DS_Store
+/test/
