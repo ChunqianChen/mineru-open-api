@@ -1,7 +1,5 @@
 # MinerU Open API 命令行工具 (CLI)
 
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/opendatalab/MinerU-Ecosystem/blob/main/LICENSE)
-
 **MinerU Open API CLI** 是一个零依赖的命令行工具，用于文档解析和网页抓取。
 
 适合以下场景：
@@ -25,16 +23,26 @@
 
 ## 📦 安装指南
 
-### Windows (PowerShell)
+从[最新 Release](https://github.com/ChunqianChen/mineru-open-api/releases/latest) 下载对应平台的二进制：
 
-```powershell
-irm https://cdn-mineru.openxlab.org.cn/open-api-cli/install.ps1 | iex
-```
+| 平台 | 文件 |
+|---|---|
+| macOS（Intel） | `mineru-open-api-cli-darwin-amd64` |
+| macOS（Apple Silicon） | `mineru-open-api-cli-darwin-arm64` |
+| Linux (amd64) | `mineru-open-api-cli-linux-amd64` |
+| Linux (arm64) | `mineru-open-api-cli-linux-arm64` |
 
-### Linux / macOS (Shell)
+赋予执行权限并运行：
 
 ```bash
-curl -fsSL https://cdn-mineru.openxlab.org.cn/open-api-cli/install.sh | sh
+chmod +x mineru-open-api-cli-<平台>
+./mineru-open-api-cli-<平台> --help
+```
+
+可选：将二进制移入 `PATH`：
+
+```bash
+sudo mv mineru-open-api-cli-<平台> /usr/local/bin/mineru-open-api
 ```
 
 ---
@@ -339,7 +347,7 @@ mineru-open-api crawl --list urls.txt -o ./pages/
 # 交互式配置
 mineru-open-api auth
 
-# 查看已配置 Token 的来源和脱敏值
+# 查看已配置 Token 的来源（flag/env/config）
 mineru-open-api auth --show
 
 # 本地校验 Token 格式

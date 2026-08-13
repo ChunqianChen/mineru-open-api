@@ -1,8 +1,5 @@
 # MinerU Open API CLI
 
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/opendatalab/MinerU-Ecosystem/blob/main/LICENSE)
-[![Go Report Card](https://goreportcard.com/badge/github.com/opendatalab/MinerU-Ecosystem/cli)](https://goreportcard.com/report/github.com/opendatalab/MinerU-Ecosystem/cli)
-
 **MinerU Open API CLI** is a zero-dependency command-line tool for document extraction and web crawling.
 
 It is designed for:
@@ -26,16 +23,26 @@ It is designed for:
 
 ## 📦 Installation
 
-### Windows (PowerShell)
+Download the binary for your platform from the [latest release](https://github.com/ChunqianChen/mineru-open-api/releases/latest):
 
-```powershell
-irm https://cdn-mineru.openxlab.org.cn/open-api-cli/install.ps1 | iex
-```
+| Platform | Asset |
+|---|---|
+| macOS (Intel) | `mineru-open-api-cli-darwin-amd64` |
+| macOS (Apple Silicon) | `mineru-open-api-cli-darwin-arm64` |
+| Linux (amd64) | `mineru-open-api-cli-linux-amd64` |
+| Linux (arm64) | `mineru-open-api-cli-linux-arm64` |
 
-### Linux / macOS (Shell)
+Make it executable and run:
 
 ```bash
-curl -fsSL https://cdn-mineru.openxlab.org.cn/open-api-cli/install.sh | sh
+chmod +x mineru-open-api-cli-<platform>
+./mineru-open-api-cli-<platform> --help
+```
+
+Optionally move it into your `PATH`:
+
+```bash
+sudo mv mineru-open-api-cli-<platform> /usr/local/bin/mineru-open-api
 ```
 
 ---
@@ -340,7 +347,7 @@ Manage token configuration for auth-required commands.
 # Interactive setup
 mineru-open-api auth
 
-# Show masked token and source
+# Show the current token source (flag/env/config)
 mineru-open-api auth --show
 
 # Validate token format locally
